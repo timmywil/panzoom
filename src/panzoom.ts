@@ -7,10 +7,9 @@
  * https://github.com/timmywil/panzoom/blob/main/MIT-License.txt
  *
  */
-import './polyfills.js'
-
 import { getDimensions, setStyle, setTransform, setTransition } from './css.js'
 import { destroyPointer, eventNames, onPointer } from './events.js'
+import { installPolyfills } from './polyfills.js'
 import { addPointer, getDistance, getMiddle, removePointer } from './pointers.js'
 import type {
   PanOptions,
@@ -26,6 +25,8 @@ import isAttached from './isAttached.js'
 import isExcluded from './isExcluded.js'
 import isSVGElement from './isSVGElement.js'
 import shallowClone from './shallowClone.js'
+
+installPolyfills()
 
 const defaultOptions: PanzoomGlobalOptions = {
   animate: false,
