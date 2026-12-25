@@ -5,11 +5,11 @@
 export default function isAttached(node: Node) {
   let currentNode = node
   while (currentNode && currentNode.parentNode) {
-    if (currentNode.parentNode === document) return true
+    const parent = currentNode.parentNode
+    if (parent === node.ownerDocument) return true
+    // ShadowRoot instances from another window have a different constructor.
     currentNode =
-      currentNode.parentNode instanceof ShadowRoot
-        ? currentNode.parentNode.host
-        : currentNode.parentNode
+      parent.nodeType === 11 && (parent as ShadowRoot).host ? (parent as ShadowRoot).host : parent
   }
   return false
 }

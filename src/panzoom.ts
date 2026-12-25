@@ -71,6 +71,7 @@ function Panzoom(elem: HTMLElement | SVGElement, options?: PanzoomGlobalOptions)
   options = { ...defaultOptions, ...options }
 
   const isSVG = isSVGElement(elem)
+  const doc = elem.ownerDocument
 
   const parent = elem.parentNode as HTMLElement | SVGElement
 
@@ -528,15 +529,15 @@ function Panzoom(elem: HTMLElement | SVGElement, options?: PanzoomGlobalOptions)
     }
     bound = true
     onPointer('down', options.canvas ? parent : elem, handleDown)
-    onPointer('move', document, handleMove, { passive: true })
-    onPointer('up', document, handleUp, { passive: true })
+    onPointer('move', doc, handleMove, { passive: true })
+    onPointer('up', doc, handleUp, { passive: true })
   }
 
   function destroy() {
     bound = false
     destroyPointer('down', options.canvas ? parent : elem, handleDown)
-    destroyPointer('move', document, handleMove)
-    destroyPointer('up', document, handleUp)
+    destroyPointer('move', doc, handleMove)
+    destroyPointer('up', doc, handleUp)
   }
 
   if (!options.noBind) {
